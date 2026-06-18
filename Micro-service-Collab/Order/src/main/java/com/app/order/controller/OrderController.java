@@ -1,0 +1,27 @@
+package com.app.order.controller;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.app.order.dto.OrderResponse;
+import com.app.order.service.OrderServices;
+
+import lombok.RequiredArgsConstructor;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/orders")
+public class OrderController {
+    private final OrderServices orderService; // dependency injection of OrderService into OrderController.
+    @PostMapping
+    public ResponseEntity<OrderResponse> addOrder(@RequestHeader("X-Student-Id") Integer studentId) {
+
+        return orderService.createOrder(studentId)
+        .map(orderResponse -> new ResponseEntity<>(orderResponse, HttpStatus.CREATED))// true part
+        .orElseGet(() -> ResponseEntity.badRequest().build()); // false part
+    }
+}
