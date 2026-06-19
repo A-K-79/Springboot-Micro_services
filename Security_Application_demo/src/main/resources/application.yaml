@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: Nut-Bolts
+  profiles:
+    active: dev    # Activate the 'dev' profile, wont allow access directly, forces login with username and password
+  security:
+    user:
+      name: user2
+      password: admin # if the credentials are overwritten in another file, this wont work, so make sure to check the other files for the credentials
